@@ -144,6 +144,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* Mobile menu panel */
 .mobile-menu{position:fixed;inset:var(--hdr,116px) 0 auto 0;z-index:49;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:var(--shadow-2);padding:var(--s3) max(5vw,20px) var(--s4);display:grid;gap:var(--s1)}
 .mobile-menu[hidden]{display:none}
+.treatment-menu { position: relative; }
+.treatment-menu summary { cursor: pointer; }
+.nav ul { align-items: center; }
+.desktop-treatments { position: relative; display: flex; align-items: center; gap: 2px; }
+.desktop-treatments .treatment-menu { position: static; }
+.desktop-treatments summary { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; list-style: none; }
+.desktop-treatments summary::-webkit-details-marker { display: none; }
+.desktop-treatments summary::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+.desktop-treatments details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.desktop-treatments summary:hover, .desktop-treatments details[open] summary { background: var(--butter); }
+.treatment-links { display: grid; gap: var(--s1); padding: var(--s2); }
+.nav .treatment-links { position: absolute; top: 100%; left: 0; width: max-content; background: var(--cream); border: 1px solid var(--line); border-radius: var(--r-sm); box-shadow: var(--shadow-2); }
+.mobile-menu { max-height: calc(100dvh - var(--hdr,116px)); overflow-y: auto; }
+.mobile-menu summary { font: 600 1.5rem/1.2 var(--f-display); padding: 12px 0; border-bottom: 1px solid var(--line); }
 .mobile-menu a:not(.btn){font:600 1.5rem/1.2 var(--f-display);text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
 .mobile-menu .btn{margin-top:var(--s2)}
 @media (min-width:960px){

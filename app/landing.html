@@ -48,7 +48,16 @@
     </a>
     <nav class="nav" aria-label="Primary">
       <ul>
-        <li><a href="#treatments">Treatments</a></li>
+        <li class="desktop-treatments">
+          <a href="#treatments">Treatments</a>
+          <details class="treatment-menu">
+            <summary aria-label="Treatment topics"></summary>
+            <div class="treatment-links">
+              <a href="https://medlineplus.gov/acne.html">Acne care ↗</a>
+              <a href="https://medlineplus.gov/hairloss.html">Hair loss ↗</a>
+            </div>
+          </details>
+        </li>
         <li><a href="#how">How it works</a></li>
         <li><a href="#why">About</a></li>
         <li><a href="#faq">FAQ</a></li>
@@ -64,7 +73,14 @@
   </div>
 </header>
 <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile" hidden>
-  <a href="#treatments">Treatments</a>
+  <details class="treatment-menu">
+    <summary>Treatments</summary>
+    <div class="treatment-links">
+      <a href="#treatments">All treatments</a>
+      <a href="https://medlineplus.gov/acne.html">Acne care ↗</a>
+      <a href="https://medlineplus.gov/hairloss.html">Hair loss ↗</a>
+    </div>
+  </details>
   <a href="#how">How it works</a>
   <a href="#why">About</a>
   <a href="#faq">FAQ</a>
