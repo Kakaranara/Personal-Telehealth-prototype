@@ -15,14 +15,7 @@ const PASSTHROUGH_PARAMS = ["utm_source","utm_medium","utm_campaign","utm_term",
 
 // PLACEHOLDER catalogue — replace with approved treatments, names, slugs and prices.
 // `slug` must match the treatment's path on the telehealth platform: ${TELEHEALTH_BASE_URL}/${slug}
-const treatments = [
-  { id:"hair-regrowth-kit", name:"Hair Regrowth Kit", slug:"hair-regrowth-kit", tagline:"A provider-prescribed routine for fuller-looking hair.", priceFrom:29, badge:"Most popular", category:"Hair" },
-  { id:"thinning-support-women", name:"Women's Thinning Support", slug:"womens-thinning-support", tagline:"Targeted care for thinning, made for women's hair.", priceFrom:35, badge:"New", category:"Hair" },
-  { id:"scalp-health", name:"Scalp Health Plan", slug:"scalp-health", tagline:"Calm, balanced scalp care to build the right foundation.", priceFrom:22, badge:"", category:"Scalp" },
-  { id:"hair-skin-nails", name:"Hair, Skin & Nails Daily", slug:"hair-skin-nails", tagline:"A daily supplement routine to support your glow from within.", priceFrom:19, badge:"", category:"Wellness" },
-  { id:"brow-lash", name:"Brow & Lash Serum", slug:"brow-lash-serum", tagline:"Prescription-strength care for fuller-looking brows and lashes.", priceFrom:39, badge:"", category:"Brow & Lash" },
-  { id:"complete-bundle", name:"The Complete Ritual", slug:"complete-ritual", tagline:"Our full regimen, bundled for the best value.", priceFrom:59, badge:"Best value", category:"Bundles" }
-];
+const treatments = JSON.parse(document.getElementById("landing").dataset.catalog);
 
 // PLACEHOLDER FAQ — replace with legal/medical-approved answers.
 const faqs = [
@@ -73,10 +66,7 @@ function getPassthroughParams() {
 }
 
 function buildTreatmentUrl(treatment) {
-  const url = new URL(`${TELEHEALTH_BASE_URL}/${encodeURIComponent(treatment.slug)}`);
-  getPassthroughParams().forEach((v, k) => url.searchParams.set(k, v));
-  url.searchParams.set("treatment", treatment.id);
-  return url.toString();
+  return `/treatments/${encodeURIComponent(treatment.slug)}`;
 }
 
 function buildPlatformUrl(path) {
@@ -109,7 +99,7 @@ function cardHTML(t, i) {
     <div class="card-media">
       ${badge}
       <!-- REPLACE: treatment product image -->
-      <img class="care-photo" src="/${["kit","serum","daily-care"][treatments.indexOf(t) % 3]}.jpg" alt="${esc(t.name)} sample packaging">
+      <img class="care-photo" src="${esc(t.image)}" alt="${esc(t.name)} sample packaging">
     </div>
     <div class="card-body">
       <span class="card-cat">${esc(t.category)}</span>
@@ -119,7 +109,7 @@ function cardHTML(t, i) {
         <span class="price"><small>from</small> $${esc(t.priceFrom)}<small>/mo</small></span>
         <a class="btn btn--sm js-treatment-cta" href="${esc(buildTreatmentUrl(t))}"
            data-treatment-id="${esc(t.id)}" data-cta-location="treatment-grid"
-           aria-label="Get started with ${esc(t.name)}">Get started <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+           aria-label="View details for ${esc(t.name)}">View details <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </article>`;

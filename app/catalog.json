@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hair-regrowth-kit",
+    "name": "Hair Regrowth Kit",
+    "slug": "hair-regrowth-kit",
+    "tagline": "A provider-prescribed routine for fuller-looking hair.",
+    "priceFrom": 29,
+    "badge": "Most popular",
+    "category": "Hair",
+    "image": "/kit.jpg",
+    "includes": "Monthly hair care kit and routine guide"
+  },
+  {
+    "id": "thinning-support-women",
+    "name": "Women's Thinning Support",
+    "slug": "womens-thinning-support",
+    "tagline": "Targeted care for thinning, made for women's hair.",
+    "priceFrom": 35,
+    "badge": "New",
+    "category": "Hair",
+    "image": "/serum.jpg",
+    "includes": "Thinning support kit and routine tracker"
+  },
+  {
+    "id": "scalp-health",
+    "name": "Scalp Health Plan",
+    "slug": "scalp-health",
+    "tagline": "Calm, balanced scalp care to build the right foundation.",
+    "priceFrom": 22,
+    "badge": "",
+    "category": "Scalp",
+    "image": "/daily-care.jpg",
+    "includes": "Scalp care kit and weekly planner"
+  },
+  {
+    "id": "hair-skin-nails",
+    "name": "Hair, Skin & Nails Daily",
+    "slug": "hair-skin-nails",
+    "tagline": "A daily supplement routine to support your glow from within.",
+    "priceFrom": 19,
+    "badge": "",
+    "category": "Wellness",
+    "image": "/kit.jpg",
+    "includes": "Daily wellness pack and habit tracker"
+  },
+  {
+    "id": "brow-lash",
+    "name": "Brow & Lash Serum",
+    "slug": "brow-lash-serum",
+    "tagline": "Prescription-strength care for fuller-looking brows and lashes.",
+    "priceFrom": 39,
+    "badge": "",
+    "category": "Brow & Lash",
+    "image": "/serum.jpg",
+    "includes": "Brow and lash serum with applicator"
+  },
+  {
+    "id": "complete-bundle",
+    "name": "The Complete Ritual",
+    "slug": "complete-ritual",
+    "tagline": "Our full regimen, bundled for the best value.",
+    "priceFrom": 59,
+    "badge": "Best value",
+    "category": "Bundles",
+    "image": "/daily-care.jpg",
+    "includes": "Hair care kit, scalp care kit and routine planner"
+  }
+]

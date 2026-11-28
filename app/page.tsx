@@ -1,3 +1,4 @@
+import catalog from "./catalog.json";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import Script from "next/script";
@@ -10,9 +11,11 @@ export default async function Home() {
   const markup = landing.replace("<!-- SITE NAVIGATION -->", () => navbar);
   return (
     <>
-      <div dangerouslySetInnerHTML={{ __html: markup }} />
+      <div id="landing" data-catalog={JSON.stringify(catalog)} dangerouslySetInnerHTML={{ __html: markup }} />
       <Script src="/landing.js" strategy="afterInteractive" />
       <Script src="/navbar.js" strategy="afterInteractive" />
+      <NavbarCartCount />
     </>
   );
 }
+import { NavbarCartCount } from "./cart/Cart";

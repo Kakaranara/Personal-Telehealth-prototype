@@ -390,3 +390,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .quiz-result { margin-bottom: var(--s3); font-weight: 600; }
 @media (min-width: 800px) { .quiz-layout { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 960px) and (max-width: 1199px) { .nav ul { gap: var(--s2); } }
+.plan-photo { width: 100%; height: auto; aspect-ratio: 6/5; object-fit: cover; border-radius: var(--r-lg); }
+.plan-copy, .cart-row { display: grid; gap: var(--s2); }
+.plan-copy h1 { font-size: var(--t-h2); }
+.cart-row { padding-block: var(--s3); border-bottom: 1px solid var(--line); }
+.cart-controls { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; }
+.cart-controls button { padding: 6px 14px; border: 1px solid var(--line); background: var(--white); color: var(--deep); border-radius: var(--r-pill); }
+.nav-cart { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; text-decoration: none; }
+.nav-cart:hover { background: var(--butter-tint); }
+.cart-count, .cart-flight { display: grid; place-items: center; border-radius: var(--r-pill); background: var(--butter); color: var(--deep); font: 700 .75rem/1 var(--f-body); }
+.cart-count { position: absolute; top: 0; right: -2px; min-width: 18px; height: 18px; padding: 0 4px; }
+.cart-flight { position: fixed; z-index: 1000; width: 30px; height: 30px; pointer-events: none; }
