@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prsonal. — Personal care, prescribed</title>
+<meta name="description" content="prsonal. — personalised hair and personal-care treatments from licensed providers, delivered discreetly to your door.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@500;600;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/*
+  VOICE   warm, confident, a little playful — premium wellness, never clinical
+  IDEA    an editorial wellness magazine crossed with a bold color-blocked drinks label
+  PICTURE soft arches + butter-yellow blobs framing photo placeholders
+  COLOUR  cream ground, steel blue lead, butter yellow accent, deep blue for text
+  TYPE    Playfair Display (display), Inter (body/UI), Cabin (labels, prices, buttons)
+  LAYOUT  full-bleed bands alternating cream / steel blue / butter; content max 1240px
+*/
+
+/* ==========================================================================
+   1. DESIGN TOKENS
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  /* Brand */
+  --steel: #3E8295;        /* primary — headings, buttons, large text only (≈4:1 on cream) */
+  --butter: #FFE272;       /* accent — always pair with --deep text */
+  --cream: #FEF5DB;        /* page background */
+  /* Derived */
+  --deep: #1F4651;         /* body text, text on butter (AA+) */
+  --deep-2: #163640;       /* footer / darkest band */
+  --steel-dark: #2F6878;   /* button hover, AA for small text on cream */
+  --steel-tint: #DCEBEE;   /* card tints */
+  --butter-tint: #FFF2BF;
+  --white: #FFFDF7;
+  --line: rgba(31,70,81,.14);
+
+  /* Type */
+  --f-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-accent: "Cabin", "Inter", system-ui, sans-serif;
+  --t-hero: clamp(2.75rem, 1.6rem + 5vw, 5.5rem);   /* 44 → 88px */
+  --t-h2: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);      /* 32 → 56px */
+  --t-h3: clamp(1.375rem, 1.2rem + .6vw, 1.75rem);  /* 22 → 28px */
+  --t-lead: clamp(1.0625rem, 1rem + .3vw, 1.25rem); /* 17 → 20px */
+  --t-body: 1rem;
+  --t-small: .875rem;
+
+  /* Spacing — 8px base */
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 40px; --s6: 48px; --s8: 64px; --s10: 80px; --s12: 96px; --s16: 128px;
+
+  /* Shape & depth */
+  --r-sm: 12px; --r-md: 20px; --r-lg: 32px; --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(22,54,64,.06), 0 8px 24px rgba(22,54,64,.08);
+  --shadow-2: 0 2px 4px rgba(22,54,64,.08), 0 20px 48px rgba(22,54,64,.16);
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --max: 1240px;
+}
+
+/* ==========================================================================
+   2. BASE
+   ========================================================================== */
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--deep);font:400 var(--t-body)/1.6 var(--f-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1 em,h2 em,h3 em{font-style:italic;font-weight:500}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px;border-radius:6px}
+.on-dark :focus-visible{outline-color:var(--butter)}
+.skip{position:absolute;left:var(--s2);top:-60px;z-index:100;background:var(--deep);color:var(--cream);padding:var(--s1) var(--s2);border-radius:var(--r-sm);font-weight:600}
+.skip:focus{top:var(--s2)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Layout helpers */
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:max(5vw,20px)}
+.band{padding-block:clamp(var(--s8),9vw,var(--s16));position:relative;isolation:isolate}
+.band--blue{background:var(--steel);color:var(--cream)}
+.band--deep{background:var(--deep);color:var(--cream)}
+.band--butter{background:var(--butter);color:var(--deep)}
+.band--white{background:var(--white)}
+.eyebrow{font:600 var(--t-small)/1.2 var(--f-accent);letter-spacing:.04em;display:inline-flex;align-items:center;gap:var(--s1);margin-bottom:var(--s2)}
+.eyebrow::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--butter);box-shadow:0 0 0 2px var(--deep) inset}
+.band--butter .eyebrow::before{background:var(--steel);box-shadow:none}
+.section-head{max-width:720px;margin-bottom:clamp(var(--s5),5vw,var(--s8))}
+.section-head h2{font-size:var(--t-h2);color:var(--steel)}
+.band--blue .section-head h2,.band--deep .section-head h2{color:var(--cream)}
+.band--butter .section-head h2{color:var(--deep)}
+.section-head p{font-size:var(--t-lead);margin-top:var(--s2);max-width:60ch}
+
+/* Subtle grain overlay (pure CSS/SVG, ~0.5KB) */
+.grain::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .27 0 0 0 0 .32 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ==========================================================================
+   3. BUTTONS
+   ========================================================================== */
+.btn{--bg:var(--steel);--fg:var(--white);display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:var(--r-pill);
+  font:700 1rem/1 var(--f-accent);letter-spacing:.01em;text-decoration:none;border:2px solid var(--bg);background:var(--bg);color:var(--fg);
+  position:relative;overflow:hidden;isolation:isolate;transition:color .3s var(--ease),border-color .3s var(--ease),transform .2s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--deep);transform:translateY(101%);border-radius:inherit;transition:transform .35s var(--ease)}
+.btn:hover::before{transform:translateY(0)}
+.btn:hover{border-color:var(--deep)}
+.btn:active{transform:scale(.98)}
+.btn svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn--butter{--bg:var(--butter);--fg:var(--deep)}
+.btn--butter::before{background:var(--white)}
+.btn--butter:hover{border-color:var(--white)}
+.btn--ghost{--bg:transparent;--fg:var(--steel-dark);border-color:currentColor}
+.btn--ghost::before{background:var(--butter)}
+.btn--ghost:hover{color:var(--deep);border-color:var(--butter)}
+.btn--cream-ghost{--bg:transparent;--fg:var(--cream);border-color:var(--cream)}
+.btn--cream-ghost::before{background:var(--cream)}
+.btn--cream-ghost:hover{color:var(--deep);border-color:var(--cream)}
+.btn--sm{min-height:44px;padding:10px 20px;font-size:.9375rem}
+.btn--block{width:100%}
+
+/* ==========================================================================
+   4. ANNOUNCEMENT BAR
+   ========================================================================== */
+.announce{background:var(--butter);color:var(--deep);font:600 var(--t-small)/1.3 var(--f-accent);text-align:center;padding:10px var(--s2)}
+.announce span{display:inline-flex;gap:var(--s1);align-items:center;flex-wrap:wrap;justify-content:center}
+.announce i{font-style:normal;opacity:.6}
+.announce a{font-weight:700;text-underline-offset:3px}
+
+/* ==========================================================================
+   5. HEADER
+   ========================================================================== */
+.header{position:sticky;top:0;z-index:50;background:rgba(254,245,219,.88);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.header.is-scrolled{border-color:var(--line);box-shadow:0 6px 24px rgba(22,54,64,.06)}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:76px}
+.logo{display:inline-flex;color:var(--steel);text-decoration:none}
+.logo svg{height:30px;width:auto;aspect-ratio:1945/450}
+.nav{display:none}
+.nav ul{display:flex;gap:var(--s4);list-style:none;margin:0;padding:0}
+.nav a{font:500 .9375rem/1 var(--f-body);text-decoration:none;padding:var(--s1) 2px;background:linear-gradient(var(--butter),var(--butter)) 0 100%/0 6px no-repeat;transition:background-size .3s var(--ease)}
+.nav a:hover{background-size:100% 6px}
+.header-actions{display:flex;align-items:center;gap:var(--s2)}
+.login{display:none;font:500 .9375rem/1 var(--f-body);text-decoration:none;padding:var(--s1)}
+.login:hover{text-decoration:underline;text-underline-offset:4px}
+.header-cta{display:none}
+.menu-btn{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:transparent}
+.menu-btn span{display:block;width:20px;height:2px;background:var(--deep);border-radius:2px;position:relative;transition:background .2s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:var(--deep);border-radius:2px;transition:transform .3s var(--ease)}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.menu-btn[aria-expanded="true"] span{background:transparent}
+.menu-btn[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+/* Mobile menu panel */
+.mobile-menu{position:fixed;inset:var(--hdr,116px) 0 auto 0;z-index:49;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:var(--shadow-2);padding:var(--s3) max(5vw,20px) var(--s4);display:grid;gap:var(--s1)}
+.mobile-menu[hidden]{display:none}
+.mobile-menu a:not(.btn){font:600 1.5rem/1.2 var(--f-display);text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
+.mobile-menu .btn{margin-top:var(--s2)}
+@media (min-width:960px){
+  .nav,.login{display:block}
+  .header-cta{display:inline-flex}
+  .menu-btn,.mobile-menu{display:none!important}
+}
+@media (min-width:600px) and (max-width:959px){.header-cta{display:inline-flex}}
+
+/* ==========================================================================
+   6. HERO
+   ========================================================================== */
+.hero{padding-block:clamp(var(--s5),6vw,var(--s10)) clamp(var(--s8),8vw,var(--s12));overflow:hidden}
+.hero .wrap{display:grid;gap:clamp(var(--s5),5vw,var(--s8));align-items:center}
+.hero h1{font-size:var(--t-hero);color:var(--steel);line-height:1}
+.hero h1 em{display:inline-block;position:relative;z-index:0;color:var(--deep)}
+.hero h1 em::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.08em;height:.32em;background:var(--butter);border-radius:var(--r-pill);z-index:-1;transform:rotate(-1.5deg)}
+.hero-sub{font-size:var(--t-lead);max-width:46ch;margin-top:var(--s3)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s5)}
+.trust-row{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);margin:var(--s5) 0 0;padding:0;list-style:none;font:600 var(--t-small)/1.3 var(--f-accent)}
+.trust-row li{display:inline-flex;align-items:center;gap:var(--s1)}
+.trust-row svg{width:18px;height:18px;color:var(--steel-dark);flex:none}
+.hero-visual{position:relative;aspect-ratio:4/5;max-width:520px;width:100%;justify-self:center}
+.hero-visual .blob{position:absolute;inset:-6% -10% auto auto;width:78%;color:var(--butter);z-index:0}
+.hero-visual .arch{position:absolute;inset:6% 4% 0 8%;border-radius:999px 999px var(--r-lg) var(--r-lg);overflow:hidden;z-index:1;box-shadow:var(--shadow-2)}
+.hero-chip{position:absolute;z-index:2;background:var(--white);border-radius:var(--r-md);padding:12px 16px;box-shadow:var(--shadow-1);display:flex;align-items:center;gap:12px;font:600 var(--t-small)/1.25 var(--f-accent)}
+.hero-chip small{display:block;font:400 .8125rem/1.3 var(--f-body);opacity:.8}
+.hero-chip .dot{width:36px;height:36px;border-radius:50%;background:var(--butter);display:grid;place-items:center;flex:none}
+.hero-chip .dot svg{width:18px;height:18px}
+.hero-chip--a{left:-2%;bottom:14%}
+.hero-chip--b{right:-2%;top:18%}
+.hero-chip--b .dot{background:var(--steel-tint)}
+@media (min-width:900px){.hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+
+/* Image placeholders — swap for <img> / <picture> */
+.ph{position:relative;width:100%;height:100%;display:grid;place-items:end start;padding:var(--s3);
+  background:radial-gradient(120% 80% at 20% 10%,rgba(255,226,114,.55),transparent 60%),radial-gradient(90% 70% at 90% 90%,rgba(62,130,149,.55),transparent 60%),linear-gradient(160deg,#F3E6C0,#CFE2E6)}
+.ph--blue{background:radial-gradient(100% 80% at 80% 10%,rgba(255,226,114,.45),transparent 55%),linear-gradient(170deg,#5C9CAE,#2B5F6E)}
+.ph--butter{background:radial-gradient(90% 70% at 20% 20%,#FFF6CF,transparent 60%),linear-gradient(160deg,#FFE272,#F5C94A)}
+.ph-label{font:600 .8125rem/1.3 var(--f-accent);background:rgba(255,253,247,.88);color:var(--deep);padding:6px 12px;border-radius:var(--r-pill);display:inline-flex;gap:6px;align-items:center}
+.ph-label svg{width:14px;height:14px}
+
+/* ==========================================================================
+   7. TREATMENTS GRID
+   ========================================================================== */
+.filters{display:flex;flex-wrap:wrap;gap:var(--s1);margin-bottom:var(--s5)}
+.chip{min-height:44px;padding:10px 18px;border-radius:var(--r-pill);border:2px solid var(--line);background:transparent;font:600 .9375rem/1 var(--f-accent);transition:background .2s,border-color .2s}
+.chip:hover{border-color:var(--steel)}
+.chip[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:var(--cream)}
+.grid{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{position:relative;display:flex;flex-direction:column;background:var(--white);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-1);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-2)}
+.card-media{aspect-ratio:5/4;position:relative}
+.card-media .ph{border-radius:0}
+.badge{position:absolute;top:var(--s2);left:var(--s2);z-index:2;background:var(--butter);color:var(--deep);font:700 .8125rem/1 var(--f-accent);padding:8px 12px;border-radius:var(--r-pill);letter-spacing:.02em}
+.badge--blue{background:var(--deep);color:var(--cream)}
+.card-body{display:flex;flex-direction:column;gap:var(--s1);padding:var(--s3);flex:1}
+.card-cat{font:600 .8125rem/1 var(--f-accent);color:var(--steel-dark)}
+.card h3{font-size:var(--t-h3);color:var(--deep)}
+.card p{font-size:.9375rem}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin-top:auto;padding-top:var(--s2);flex-wrap:wrap}
+.price{font:700 1.125rem/1 var(--f-accent);white-space:nowrap}
+.price small{font-weight:500;font-size:.875rem;opacity:.75}
+.ph-note{margin-top:var(--s3);font-size:var(--t-small);opacity:.8}
+.empty{padding:var(--s5);text-align:center;border:2px dashed var(--line);border-radius:var(--r-lg)}
+
+/* ==========================================================================
+   8. HOW IT WORKS
+   ========================================================================== */
+.steps{display:grid;gap:var(--s3);list-style:none;margin:0;padding:0;counter-reset:step}
+.step{position:relative;background:var(--cream);border-radius:var(--r-lg);padding:var(--s4);padding-top:var(--s10)}
+.step-num{position:absolute;top:var(--s3);left:var(--s4);width:56px;height:56px;border-radius:50%;background:var(--butter);display:grid;place-items:center;font:600 1.5rem/1 var(--f-display);color:var(--deep)}
+.step:nth-child(2) .step-num{background:var(--steel-tint)}
+.step:nth-child(3) .step-num{background:var(--steel);color:var(--white)}
+.step svg.step-icon{position:absolute;top:var(--s4);right:var(--s4);width:32px;height:32px;color:var(--steel-dark);opacity:.9}
+.step h3{font-size:var(--t-h3);color:var(--steel-dark);margin-bottom:var(--s1)}
+@media (min-width:768px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.hiw-cta{margin-top:var(--s6);display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.hiw-cta p{font-size:var(--t-small);opacity:.8}
+
+/* ==========================================================================
+   9. WHY PRSONAL. (steel blue)
+   ========================================================================== */
+.why{overflow:hidden}
+.why .wrap{display:grid;gap:clamp(var(--s5),5vw,var(--s8));align-items:center}
+.why-visual{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.why-visual .ring{position:absolute;inset:0;border-radius:50%;background:var(--butter)}
+.why-visual .inner{position:absolute;inset:8%;border-radius:50%;overflow:hidden}
+.why-visual .sticker{position:absolute;right:0;bottom:4%;width:120px;height:120px;border-radius:50%;background:var(--deep);color:var(--cream);display:grid;place-items:center;text-align:center;font:700 .875rem/1.15 var(--f-accent);padding:var(--s2);transform:rotate(-10deg);box-shadow:var(--shadow-2)}
+.why-visual .sticker b{display:block;font:600 1.75rem/1 var(--f-display)}
+.benefits{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:var(--s5)}
+.benefit{display:flex;gap:var(--s2);align-items:flex-start}
+.benefit .ico{flex:none;width:48px;height:48px;border-radius:14px;background:rgba(254,245,219,.14);display:grid;place-items:center;color:var(--butter)}
+.benefit .ico svg{width:24px;height:24px}
+.benefit h3{font:600 1.25rem/1.2 var(--f-display);margin-bottom:4px}
+.benefit p{font-size:.9375rem;color:#F4EAD0}
+.why .section-head{margin-bottom:0}
+@media (min-width:900px){.why .wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}
+
+/* ==========================================================================
+   10. TESTIMONIALS (placeholders)
+   ========================================================================== */
+.reviews{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.review{background:var(--white);border-radius:var(--r-lg);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--shadow-1);border:2px dashed rgba(62,130,149,.35)}
+.review:nth-child(2){background:var(--butter-tint)}
+.stars{display:flex;gap:2px;color:var(--steel-dark)}
+.stars svg{width:18px;height:18px}
+.review blockquote{margin:0;font:500 1.25rem/1.4 var(--f-display);font-style:italic}
+.review footer{display:flex;align-items:center;gap:12px;margin-top:auto;font-size:var(--t-small)}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--steel-tint);display:grid;place-items:center;font:700 .875rem/1 var(--f-accent);color:var(--steel-dark);flex:none}
+.review footer b{display:block;font:600 .9375rem/1.2 var(--f-accent)}
+.tag-ph{align-self:flex-start;font:700 .75rem/1 var(--f-accent);letter-spacing:.06em;background:var(--deep);color:var(--cream);padding:6px 10px;border-radius:var(--r-pill)}
+
+/* ==========================================================================
+   11. SPOTLIGHT (butter, Ghia-style color blocking)
+   ========================================================================== */
+.spotlight{overflow:hidden}
+.spotlight .wrap{display:grid;gap:var(--s5);align-items:center}
+.spot-title{font-size:clamp(3rem,1.5rem + 6vw,6.5rem);line-height:.95;color:var(--deep)}
+.spot-title em{color:var(--steel-dark)}
+.spot-copy{font-size:var(--t-lead);max-width:44ch;margin-top:var(--s3)}
+.spot-list{list-style:none;padding:0;margin:var(--s4) 0;display:grid;gap:12px}
+.spot-list li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.spot-list svg{width:22px;height:22px;flex:none;color:var(--deep);margin-top:1px}
+.spot-price{display:flex;align-items:baseline;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s3)}
+.spot-price .price{font-size:1.75rem}
+.spot-visual{position:relative;aspect-ratio:1;max-width:540px;width:100%;justify-self:center}
+.spot-visual .block{position:absolute;border-radius:var(--r-lg);overflow:hidden}
+.spot-visual .b1{inset:0 18% 18% 0;background:var(--steel);transform:rotate(-4deg)}
+.spot-visual .b2{inset:14% 0 0 22%;box-shadow:var(--shadow-2)}
+.spot-visual .round{position:absolute;left:4%;bottom:2%;width:34%;aspect-ratio:1;border-radius:50%;background:var(--cream);display:grid;place-items:center;text-align:center;font:600 1.125rem/1.1 var(--f-display);color:var(--steel-dark);box-shadow:var(--shadow-1);padding:var(--s2)}
+.marquee{margin-top:clamp(var(--s6),7vw,var(--s10));border-block:2px solid var(--deep);padding-block:14px;overflow:hidden;white-space:nowrap}
+.marquee-track{display:inline-flex;gap:var(--s5);font:600 clamp(1.25rem,1rem + 1vw,2rem)/1 var(--f-display);font-style:italic;animation:marquee 32s linear infinite}
+.marquee-track span::after{content:"✦";font-style:normal;margin-left:var(--s5);color:var(--steel-dark)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@media (min-width:900px){.spotlight .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+/* ==========================================================================
+   12. FAQ ACCORDION
+   ========================================================================== */
+.faq .wrap{display:grid;gap:var(--s5)}
+.faq-list{border-top:2px solid var(--deep)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item h3{font:inherit;margin:0}
+.faq-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:var(--s3);text-align:left;background:none;border:0;padding:var(--s3) 0;font:600 clamp(1.125rem,1rem + .5vw,1.375rem)/1.3 var(--f-display);color:var(--deep);min-height:64px}
+.faq-btn:hover{color:var(--steel-dark)}
+.faq-icon{flex:none;width:40px;height:40px;border-radius:50%;background:var(--butter);display:grid;place-items:center;transition:transform .35s var(--ease),background .2s}
+.faq-icon svg{width:18px;height:18px}
+.faq-btn[aria-expanded="true"] .faq-icon{transform:rotate(45deg);background:var(--steel-tint)}
+.faq-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}
+.faq-panel>div{overflow:hidden}
+.faq-panel p{padding:0 var(--s6) var(--s3) 0;max-width:68ch}
+.faq-btn[aria-expanded="true"]+.faq-panel,.faq-item.open .faq-panel{grid-template-rows:1fr}
+.faq-aside{background:var(--steel-tint);border-radius:var(--r-lg);padding:var(--s4);align-self:start}
+.faq-aside h3{font-size:var(--t-h3);color:var(--steel-dark);margin-bottom:var(--s1)}
+.faq-aside p{margin-bottom:var(--s3)}
+@media (min-width:900px){.faq .wrap{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.faq .section-head{margin-bottom:var(--s4)}}
+
+/* ==========================================================================
+   13. FINAL CTA
+   ========================================================================== */
+.final{overflow:hidden;text-align:center}
+.final h2{font-size:clamp(2.5rem,1.4rem + 4.5vw,5rem);color:var(--cream)}
+.final h2 em{color:var(--butter)}
+.final p{font-size:var(--t-lead);max-width:52ch;margin:var(--s3) auto 0;color:#F4EAD0}
+.final .hero-ctas{justify-content:center}
+.final .shape{position:absolute;z-index:-1;color:var(--butter);opacity:.95}
+.final .s1{width:clamp(160px,22vw,320px);left:-60px;top:-40px}
+.final .s2{width:clamp(140px,18vw,260px);right:-50px;bottom:-60px;color:#5C9CAE}
+
+/* ==========================================================================
+   14. FOOTER
+   ========================================================================== */
+.footer{background:var(--deep-2);color:var(--cream);padding-block:var(--s10) var(--s5)}
+.footer .logo{color:var(--cream)}
+.footer .logo svg{height:36px}
+.foot-grid{display:grid;gap:var(--s5);grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+.foot-brand{grid-column:1/-1}
+.foot-brand p{margin-top:var(--s2);max-width:36ch;color:#E9DFC4}
+.footer h3{font:700 .875rem/1 var(--f-accent);letter-spacing:.04em;color:var(--butter);margin-bottom:var(--s2)}
+.footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.footer ul a{text-decoration:none;color:#F4EAD0;display:inline-block;padding:6px 0}
+.footer ul a:hover{color:var(--butter);text-decoration:underline;text-underline-offset:4px}
+.news{grid-column:1/-1}
+.news form{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s2)}
+.news input{flex:1 1 220px;min-height:48px;border-radius:var(--r-pill);border:2px solid rgba(254,245,219,.35);background:rgba(254,245,219,.06);color:var(--cream);padding:0 20px;font:400 1rem/1 var(--f-body)}
+.news input::placeholder{color:#CFC6AE}
+.news input:focus-visible{outline:3px solid var(--butter);outline-offset:2px;border-color:var(--butter)}
+.news .msg{flex-basis:100%;font-size:var(--t-small);min-height:1.5em;color:var(--butter)}
+.foot-bottom{margin-top:var(--s8);padding-top:var(--s4);border-top:1px solid rgba(254,245,219,.18);display:grid;gap:var(--s3);font-size:var(--t-small);color:#E9DFC4}
+.legal{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);list-style:none;margin:0;padding:0}
+.legal a{color:var(--cream);padding:6px 0;display:inline-block}
+.disclaimer{max-width:90ch;line-height:1.55}
+@media (min-width:900px){
+  .foot-grid{grid-template-columns:1.4fr repeat(3,minmax(0,1fr)) 1.6fr}
+  .foot-brand,.news{grid-column:auto}
+}
+
+/* ==========================================================================
+   15. MOTION — scroll reveal + reduced motion
+   ========================================================================== */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.is-in{opacity:1;transform:none}
+.no-js .reveal{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .reveal{opacity:1;transform:none}
+  .marquee-track{animation:none}
+}
+</style>
+</head>
+<body class="no-js">
+
+<!-- Logo symbol: original prsonal. paths, background rect removed, fill=currentColor.
+     viewBox cropped to the artwork bounds (no scaling/stretching of the paths). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo-prsonal" viewBox="100 30 1945 450">
+    <g fill="currentColor">
+      <path d="M1557.674 211.319 L1545.891 210.407 C1546.511 192.126 1547.004 173.824 1546.973 155.533 C1559.612 148.542 1576.869 143.64 1591.084 141.086 C1630.509 134.002 1673.794 131.249 1712.825 141.926 C1737.78 148.753 1759.052 162.583 1766.798 188.512 C1772.611 207.97 1771.896 225.453 1771.839 245.458 C1771.786 263.956 1771.639 282.462 1771.779 300.96 C1771.845 309.593 1771.599 318.339 1772.174 326.954 C1773.513 347.031 1785.582 365.145 1808.164 360.024 C1827.918 355.545 1828.257 332.84 1828.612 316.704 C1828.8 308.12 1828.759 299.54 1828.745 290.954 C1828.648 231.04 1829.479 171.112 1828.95 111.197 C1828.738 87.111 1831.043 57.882 1800.084 52.724 L1800.053 42.071 L1898.816 41.975 C1898.546 78.435 1898.864 114.901 1898.76 151.362 C1898.634 195.682 1898.234 240.048 1898.856 284.364 C1898.998 294.445 1898.834 304.529 1898.986 314.611 C1899.335 337.871 1901.937 357.173 1927.305 365.027 L1927.353 375.348 C1910.21 374.999 1893.034 375.432 1875.885 375.374 C1840.553 375.255 1805.216 375.253 1769.883 375.401 C1754.635 375.465 1739.38 375.5 1724.132 375.374 C1721.265 375.35 1708.15 375.982 1706.45 375.176 C1703.013 373.547 1701.041 354.6 1700.812 350.68 C1667.723 378.649 1621.015 385.608 1579.658 375.467 C1545.875 367.184 1520.891 342.234 1522.223 305.96 C1524.488 244.288 1598.237 235.334 1645.257 227.333 C1659.234 224.955 1673.181 222.633 1686.654 218.132 C1690.294 216.916 1698.729 213.558 1700.178 209.802 C1701.422 206.577 1699.589 199.136 1698.863 195.728 C1694.05 173.128 1674.746 162.908 1653.225 161.123 C1611.614 157.671 1578.978 175.838 1557.674 211.319 Z M1701.776 239.717 C1693.355 242.545 1684.499 244.304 1675.868 246.394 C1661.76 249.812 1647.62 253.572 1634.129 259.033 C1625.549 262.505 1616.703 266.614 1610.139 273.356 C1593.215 290.74 1593.846 323.919 1614.923 337.96 C1638.353 353.57 1672.535 349.513 1692.944 330.605 C1695.764 327.994 1699.56 324.881 1701.499 321.535 C1702.312 320.133 1701.792 302.186 1701.801 299.126 C1701.854 279.323 1701.724 259.519 1701.776 239.717 Z"/>
+      <path d="M1198.351 364.927 C1210.349 361.869 1220.479 353.063 1224.602 341.302 C1226.287 336.497 1226.856 331.393 1227.467 326.367 C1228.253 319.907 1227.81 313.125 1227.812 306.625 C1227.816 293.556 1227.662 280.471 1227.807 267.404 C1227.993 250.746 1227.813 234.081 1227.821 217.423 C1227.827 207.009 1228.499 196.301 1227.421 185.931 C1225.489 167.353 1218.471 154.885 1198.899 151.208 L1198.922 140.622 L1296.911 140.499 C1296.808 179.308 1297.055 218.12 1296.918 256.93 C1296.878 268.347 1297.022 279.767 1296.926 291.183 C1296.842 301.192 1296.172 311.746 1298.108 321.618 C1299.241 327.396 1301.412 333.412 1305.621 337.668 C1319.119 351.318 1346.141 346.908 1352.543 328.162 C1357.552 313.496 1351.629 295.488 1345.993 281.859 C1335.658 256.869 1318.498 236.175 1312.589 209.181 C1310.448 199.403 1309.986 188.956 1312.607 179.227 C1314.209 173.282 1316.327 167.461 1319.792 162.317 C1325.472 153.888 1333.301 146.991 1342.275 142.215 C1371.569 126.624 1419.385 128.831 1448.637 143.515 C1459.49 148.963 1469.827 157.283 1476.772 167.309 C1489.526 185.722 1491.022 213.096 1490.867 234.816 C1490.726 254.481 1490.835 274.148 1490.823 293.812 C1490.816 306.445 1490.263 319.19 1491.248 331.797 C1491.922 340.434 1493.247 349.693 1498.137 357.049 C1499.547 359.169 1501.464 361.053 1503.504 362.562 C1505.064 363.714 1510.056 365.72 1510.699 367.24 C1511.579 369.317 1510.879 373.153 1510.866 375.358 L1413.92 375.342 L1414.134 366.347 C1417.652 364.671 1421.082 362.933 1423.684 359.939 C1434.485 347.515 1432.768 319.48 1433.079 303.706 C1433.422 286.282 1433.466 268.887 1433.181 251.464 C1432.842 230.669 1432.458 209.382 1426.614 189.28 C1420.662 168.806 1406.307 157.847 1385.057 157.124 C1378.322 156.895 1371.503 157.466 1365.061 159.515 C1339.886 167.524 1330.708 190.163 1339.249 214.425 C1344.645 229.755 1353.243 243.64 1360.808 257.943 C1373.652 282.226 1384.105 310.647 1374.756 337.94 C1367.858 358.075 1347.418 368.539 1327.806 372.574 C1310.827 376.066 1293.207 375.272 1275.972 375.275 C1250.116 375.28 1224.229 374.971 1198.376 375.385 Z"/>
+      <path d="M113.702 459.678 C146.999 447.905 143.235 423.022 143.591 393.616 C143.818 374.957 143.627 356.281 143.581 337.621 C143.483 297.708 143.616 257.792 143.591 217.88 C143.576 195.771 147.87 165.16 123.648 153.678 C120.786 152.321 117.504 151.626 114.444 150.882 L114.475 140.527 L214.751 140.654 L214.766 173.479 C215.238 173.483 215.678 173.47 216.151 173.424 C220.754 164.458 238.076 152.582 247.011 147.903 C280.439 130.397 326.922 129.699 360.567 147.377 C376.286 155.637 390.696 167.811 400.758 182.534 C440.946 241.336 426.199 334.619 358.772 366.517 C337.626 376.521 313.941 381.76 290.441 379.627 C285.445 379.173 280.494 378.91 275.533 378.097 C252.462 374.313 231.607 364.204 214.084 348.808 C214.215 367.355 214.022 385.922 214.031 404.474 C214.038 417.017 213.823 431.285 220.296 442.482 C225.424 451.35 234.429 456.341 243.731 459.777 L243.759 470.006 L113.685 470.025 Z M215.158 257.209 C215.126 282.457 220.774 314.405 239.251 333.039 C262.976 356.966 303.356 353.681 324.644 328.178 C339.532 310.342 345.788 282.814 345.739 259.992 C345.685 235.112 341.128 206.603 324.549 187.034 C300.836 159.044 258.82 161.458 235.932 189.155 C221.501 206.617 215.186 234.897 215.158 257.209 Z"/>
+      <path d="M655.589 295.779 C658.368 302.832 661.131 309.729 665.179 316.171 C684.353 346.681 717.027 356.599 751.498 353.179 C769.704 351.372 800.343 342.885 801.262 320.173 C802.063 300.334 782.998 296.283 767.964 291.787 C734.096 281.659 690.234 280.418 662.71 255.933 C658.769 252.428 655.015 248.806 652.05 244.416 C638.438 224.26 639.126 195.245 653.017 175.375 C659.108 166.663 667.206 159.989 676.091 154.299 C681.61 150.765 687.764 148.188 693.887 145.915 C727.017 133.622 764.224 132.528 798.985 137.032 C819.625 139.707 840.074 146.928 860.856 141.596 L860.918 211.95 L846.697 213.82 C843.111 205.205 838.92 196.267 833.314 188.748 C816.967 166.821 788.294 157.955 761.795 160.236 C743.811 161.783 718.317 169.836 716.602 191.385 C715.146 209.682 733.528 216.737 748.432 220.117 C765.144 223.906 782.071 226.841 798.706 230.986 C818.541 235.928 838.413 241.441 853.566 256.005 C864.341 266.36 870.384 279.735 872.011 294.523 C875.281 324.232 860.99 349.449 834.495 363.197 C802.437 379.831 764.583 382.159 729.224 377.999 C709.83 375.717 689.997 369.035 670.426 369.88 C661.811 370.253 653.511 372.391 645.315 374.925 C643.992 371.592 642.469 368.176 641.824 364.627 C641.171 361.037 641.376 357.281 641.348 353.651 C641.302 347.736 641.325 341.821 641.32 335.905 C641.308 323.218 641.377 310.517 641.171 297.832 Z"/>
+      <path d="M890.623 259.209 C890.385 247.076 891.895 234.54 895.446 222.92 C901.628 202.686 913.511 185.154 929.477 171.351 C975.846 131.264 1047.941 127.438 1104.591 143.923 C1114.652 146.851 1124.429 151.417 1133.452 156.709 C1137.478 159.071 1141.575 161.222 1145.358 163.991 C1173.609 184.675 1192.416 216.258 1193.062 251.807 C1193.338 267 1191.921 282.172 1186.726 296.562 C1172.919 334.81 1139.921 359.796 1101.835 371.454 C1028.765 393.819 923.694 374.848 896.091 293.87 C892.287 282.71 890.852 270.94 890.623 259.209 Z M972.801 259.209 C972.956 283.744 976.859 313.18 992.738 332.87 C1017.205 363.21 1068.62 362.518 1092.245 331.552 C1108.396 310.382 1111.134 281.789 1111.042 256.076 C1110.948 229.758 1107.375 200.531 1089.611 179.781 C1085.102 174.514 1079.142 169.577 1072.918 166.494 C1055.552 157.893 1030.66 157.011 1013.1 165.616 C1002.85 170.639 994.709 178.479 988.446 187.937 C975.163 207.996 972.653 235.776 972.801 259.209 Z"/>
+      <path d="M430.687 364.727 C449.067 360.425 458.933 347.117 460.943 328.703 C461.614 322.564 461.365 316.384 461.409 310.221 C461.494 298.222 461.41 286.22 461.406 274.221 C461.396 247.582 462.096 220.849 461.439 194.219 C460.941 174.026 456.622 156.102 434.228 151.404 L434.462 140.541 L530.689 140.638 C530.906 157.504 530.888 174.409 530.52 191.266 C532.535 190.93 534.297 185.714 535.456 183.845 C539.719 176.968 544.758 170.685 549.896 164.455 C565.504 145.528 599.445 129.711 623.456 140.158 L623.321 243.671 L605.953 243.823 C604.684 231.01 602.444 216.568 594.296 206.118 C586.116 195.627 570.533 192.843 558.742 198.511 C554.578 200.512 550.766 203.97 547.847 207.515 C538.347 219.051 532.387 234.684 530.998 249.539 C530.295 257.055 530.716 264.737 530.73 272.281 C530.747 281.615 530.725 290.949 530.72 300.284 C530.712 313.396 529.17 330.113 534.286 342.398 C539.254 354.328 549.47 361.188 561.522 364.846 L561.583 375.315 L430.593 375.354 Z"/>
+      <path d="M1951.871 342.209 C1951.666 303.576 2003.095 288.641 2024.249 320.41 C2028.393 326.633 2030.713 333.809 2030.759 341.317 C2030.812 350.178 2027.755 359.209 2022.07 366.017 C1999.203 393.403 1952.067 379.014 1951.871 342.209 Z"/>
+    </g>
+  </symbol>
+  <!-- Reusable icons -->
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".14"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6L12 3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.3-4.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5v-9z M3.5 7.5L12 12l8.5-4.5 M12 12v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M3 10h18M7 15h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16m0 4v-4h-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-5 4v-14z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8 10.5h8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-steth" viewBox="0 0 24 24"><path d="M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="19" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="4.5" cy="6" r="1.4" fill="currentColor"/><circle cx="4.5" cy="12" r="1.4" fill="currentColor"/><circle cx="4.5" cy="18" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15M5 19l7-7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4.5 20c1.3-3.6 4.2-5.5 7.5-5.5s6.2 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path d="M3.5 17l5-4.5 4 3.5 3-2.5 5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="currentColor"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="blob" viewBox="0 0 200 200"><path fill="currentColor" d="M43.1-61.4C55.5-50.8 64.6-37.4 69.6-22.3 74.7-7.2 75.7 9.5 69.8 23.3 63.9 37.1 51.1 48 36.9 56.9 22.7 65.8 7.1 72.7-9.1 74.6-25.3 76.5-42.1 73.4-54.2 63.9-66.3 54.4-73.7 38.5-76.4 22.2-79.1 5.9-77.1-10.8-70-24.6-62.9-38.4-50.7-49.3-37.4-59.8-24.1-70.3-9.7-80.4 3.6-85.3 16.9-90.2 30.7-72 43.1-61.4Z" transform="translate(100 100)"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ======================= 1. ANNOUNCEMENT BAR ======================= -->
+<div class="announce" role="region" aria-label="Announcement">
+  <span>Free online consultation <i aria-hidden="true">·</i> Discreet delivery <i aria-hidden="true">·</i>
+    <a href="#treatments" data-cta-location="announcement">Find your treatment</a></span>
+</div>
+
+<!-- ======================= 2. HEADER ======================= -->
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="prsonal. home">
+      <svg role="img" aria-labelledby="logo-t"><title id="logo-t">prsonal.</title><use href="#logo-prsonal"/></svg>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="#treatments">Treatments</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#why">About</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <!-- LOGIN: point to the telehealth platform's patient portal -->
+      <a class="login js-platform-link" data-path="/login" data-cta-location="header-login" href="https://app.prsonal.com/login">Log in</a>
+      <a class="btn btn--sm header-cta" href="#treatments" data-cta-location="header">Get started</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile" hidden>
+  <a href="#treatments">Treatments</a>
+  <a href="#how">How it works</a>
+  <a href="#why">About</a>
+  <a href="#faq">FAQ</a>
+  <a class="js-platform-link" data-path="/login" data-cta-location="mobile-login" href="https://app.prsonal.com/login">Log in</a>
+  <a class="btn btn--block" href="#treatments" data-cta-location="mobile-menu">Get started</a>
+</nav>
+
+<main id="main">
+
+<!-- ======================= 3. HERO ======================= -->
+<section class="hero grain" id="top" aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Personal care, prescribed online</p>
+      <h1 id="hero-h">Care that feels <em>personal</em> — because it is.</h1>
+      <p class="hero-sub">Clinically backed hair and personal-care treatments, matched to you by a licensed provider and delivered discreetly to your door.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#treatments" data-cta-location="hero-primary">Find your treatment <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost" href="#how" data-cta-location="hero-secondary">How it works</a>
+      </div>
+      <ul class="trust-row" aria-label="Why people choose prsonal.">
+        <li><svg aria-hidden="true"><use href="#i-shield"/></svg>Licensed providers</li>
+        <li><svg aria-hidden="true"><use href="#i-box"/></svg>Discreet shipping</li>
+        <li><svg aria-hidden="true"><use href="#i-refresh"/></svg>Cancel anytime</li>
+      </ul>
+    </div>
+    <div class="hero-visual reveal" aria-hidden="false">
+      <svg class="blob" aria-hidden="true"><use href="#blob"/></svg>
+      <div class="arch">
+        <!-- REPLACE: hero lifestyle photo, 4:5, e.g. <img src="hero.jpg" alt="..."> -->
+        <div class="ph" role="img" aria-label="Placeholder: lifestyle photo of a model in natural light">
+          <span class="ph-label"><svg aria-hidden="true"><use href="#i-image"/></svg>Lifestyle photo – model, natural light</span>
+        </div>
+      </div>
+      <div class="hero-chip hero-chip--b"><span class="dot"><svg aria-hidden="true"><use href="#i-steth"/></svg></span><span>Provider-reviewed<small>Every plan, every time</small></span></div>
+      <div class="hero-chip hero-chip--a"><span class="dot"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><span>5-minute visit<small>Online, on your schedule</small></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 4. TREATMENTS ======================= -->
+<section class="band band--white" id="treatments" aria-labelledby="tr-h">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Treatments</p>
+      <h2 id="tr-h">Find the treatment that's <em>made for you</em></h2>
+      <p>Pick a goal, answer a few questions, and a licensed provider will decide if it's right for you.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter treatments by category" id="filters"></div>
+    <div class="grid" id="treatmentGrid" aria-live="polite"></div>
+    <p class="ph-note">Placeholder treatments, prices and copy — replace with the client's approved catalogue.</p>
+  </div>
+</section>
+
+<!-- ======================= 5. HOW IT WORKS ======================= -->
+<section class="band band--white" id="how" aria-labelledby="how-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-h">Three steps. <em>Zero waiting rooms.</em></h2>
+    </div>
+    <ol class="steps">
+      <li class="step reveal">
+        <span class="step-num" aria-hidden="true">1</span>
+        <svg class="step-icon" aria-hidden="true"><use href="#i-list"/></svg>
+        <h3>Choose your treatment</h3>
+        <p>Browse treatments by goal and pick the one that fits what you're looking for.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-num" aria-hidden="true">2</span>
+        <svg class="step-icon" aria-hidden="true"><use href="#i-chat"/></svg>
+        <h3>Complete a quick online consultation</h3>
+        <p>Answer a short health questionnaire from your phone or laptop — it takes a few minutes.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-num" aria-hidden="true">3</span>
+        <svg class="step-icon" aria-hidden="true"><use href="#i-box"/></svg>
+        <h3>A licensed provider reviews &amp; ships to your door</h3>
+        <p>If it's a fit, your provider prescribes your plan and it arrives in discreet packaging.</p>
+      </li>
+    </ol>
+    <div class="hiw-cta reveal">
+      <a class="btn" href="#treatments" data-cta-location="how-it-works">Start your visit <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <p>No insurance needed. Free consultation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 6. WHY PRSONAL. ======================= -->
+<section class="band band--blue why on-dark" id="why" aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="why-visual reveal">
+      <div class="ring"></div>
+      <div class="inner">
+        <!-- REPLACE: brand/product photo, square -->
+        <div class="ph ph--blue" role="img" aria-label="Placeholder: product photo, flat lay on cream linen">
+          <span class="ph-label"><svg aria-hidden="true"><use href="#i-image"/></svg>Product photo – flat lay</span>
+        </div>
+      </div>
+      <div class="sticker" aria-hidden="true"><span><b>100%</b>online</span></div>
+    </div>
+    <div class="reveal">
+      <div class="section-head">
+        <p class="eyebrow">Why prsonal.</p>
+        <h2 id="why-h">Real care, without the <em>clinic chill</em></h2>
+        <p>We pair licensed providers with thoughtfully made treatments, so looking after yourself feels like a ritual — not a chore.</p>
+      </div>
+      <div class="benefits">
+        <div class="benefit"><span class="ico"><svg aria-hidden="true"><use href="#i-steth"/></svg></span><div><h3>Licensed providers</h3><p>Every request is reviewed by a licensed provider in your state.</p></div></div>
+        <div class="benefit"><span class="ico"><svg aria-hidden="true"><use href="#i-box"/></svg></span><div><h3>Discreet shipping</h3><p>Plain, unbranded packaging, delivered straight to you.</p></div></div>
+        <div class="benefit"><span class="ico"><svg aria-hidden="true"><use href="#i-card"/></svg></span><div><h3>No insurance needed</h3><p>Clear monthly pricing with no surprise fees.</p></div></div>
+        <div class="benefit"><span class="ico"><svg aria-hidden="true"><use href="#i-refresh"/></svg></span><div><h3>Cancel anytime</h3><p>Pause, change or cancel your plan in a couple of taps.</p></div></div>
+        <div class="benefit"><span class="ico"><svg aria-hidden="true"><use href="#i-chat"/></svg></span><div><h3>Ongoing support</h3><p>Message your care team whenever questions come up.</p></div></div>
+        <div class="benefit"><span class="ico"><svg aria-hidden="true"><use href="#i-leaf"/></svg></span><div><h3>Made for you</h3><p>Plans tailored to your goals, history and routine.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 7. SOCIAL PROOF (PLACEHOLDER) ======================= -->
+<section class="band grain" aria-labelledby="rev-h">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Reviews</p>
+      <h2 id="rev-h">What our community <em>is saying</em></h2>
+      <p>Placeholder cards — replace with verified customer reviews only.</p>
+    </div>
+    <div class="reviews">
+      <!-- REPLACE: use verified reviews only (FTC endorsement rules apply) -->
+      <article class="review reveal">
+        <span class="tag-ph">PLACEHOLDER</span>
+        <div class="stars" role="img" aria-label="Rating placeholder"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+        <blockquote>“Review text goes here.”</blockquote>
+        <footer><span class="avatar" aria-hidden="true">CN</span><span><b>Customer name</b>Treatment name</span></footer>
+      </article>
+      <article class="review reveal">
+        <span class="tag-ph">PLACEHOLDER</span>
+        <div class="stars" role="img" aria-label="Rating placeholder"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+        <blockquote>“Review text goes here.”</blockquote>
+        <footer><span class="avatar" aria-hidden="true">CN</span><span><b>Customer name</b>Treatment name</span></footer>
+      </article>
+      <article class="review reveal">
+        <span class="tag-ph">PLACEHOLDER</span>
+        <div class="stars" role="img" aria-label="Rating placeholder"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+        <blockquote>“Review text goes here.”</blockquote>
+        <footer><span class="avatar" aria-hidden="true">CN</span><span><b>Customer name</b>Treatment name</span></footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 8. FEATURED SPOTLIGHT ======================= -->
+<section class="band band--butter spotlight" id="spotlight" aria-labelledby="spot-h">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Featured treatment</p>
+      <h2 class="spot-title" id="spot-h"><span id="spotName">Hair Regrowth</span> <em>Kit</em></h2>
+      <p class="spot-copy" id="spotTagline">Our most-loved routine for fuller-looking hair, personalised by your provider.</p>
+      <ul class="spot-list">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Provider-prescribed, tailored to you</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Ships free in discreet packaging</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Ongoing check-ins with your care team</li>
+      </ul>
+      <div class="spot-price"><span class="price" id="spotPrice"></span></div>
+      <!-- Href, data-treatment-id and text set by JS from FEATURED_TREATMENT_ID -->
+      <a class="btn js-treatment-cta" id="spotCta" href="#treatments" data-cta-location="spotlight">Get started <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="spot-visual reveal" aria-hidden="false">
+      <div class="block b1"></div>
+      <div class="block b2">
+        <!-- REPLACE: featured product photo -->
+        <div class="ph ph--butter" role="img" aria-label="Placeholder: featured product photo on colored backdrop">
+          <span class="ph-label"><svg aria-hidden="true"><use href="#i-image"/></svg>Product photo – colored backdrop</span>
+        </div>
+      </div>
+      <div class="round" aria-hidden="true">Most<br>loved</div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Licensed providers</span><span>Discreet delivery</span><span>No insurance needed</span><span>Cancel anytime</span><span>Made for you</span>
+      <span>Licensed providers</span><span>Discreet delivery</span><span>No insurance needed</span><span>Cancel anytime</span><span>Made for you</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 9. FAQ ======================= -->
+<section class="band faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-h">Questions, <em>answered</em></h2>
+      </div>
+      <aside class="faq-aside" aria-label="Contact support">
+        <h3>Still curious?</h3>
+        <p>Our care team is happy to help before you start.</p>
+        <a class="btn btn--ghost btn--sm" href="#" data-cta-location="faq-contact">Contact support</a>
+      </aside>
+    </div>
+    <div class="faq-list reveal" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ======================= 10. FINAL CTA ======================= -->
+<section class="band band--deep final on-dark" aria-labelledby="final-h">
+  <svg class="shape s1" aria-hidden="true"><use href="#blob"/></svg>
+  <svg class="shape s2" aria-hidden="true"><use href="#blob"/></svg>
+  <div class="wrap reveal">
+    <h2 id="final-h">Ready to get <em>started?</em></h2>
+    <p>Your free online consultation takes just a few minutes. A licensed provider takes it from there.</p>
+    <div class="hero-ctas">
+      <a class="btn btn--butter" href="#treatments" data-cta-location="final-cta">Find your treatment <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--cream-ghost" href="#how" data-cta-location="final-cta-secondary">How it works</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ======================= 11. FOOTER ======================= -->
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#top" aria-label="prsonal. home"><svg aria-hidden="true"><use href="#logo-prsonal"/></svg></a>
+        <p>Personal care, prescribed online and delivered to your door.</p>
+      </div>
+      <div><h3>Treatments</h3><ul id="footTreatments"></ul></div>
+      <div><h3>Company</h3><ul><li><a href="#why">About</a></li><li><a href="#how">How it works</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li></ul></div>
+      <div><h3>Support</h3><ul><li><a href="#faq">FAQ</a></li><li><a href="#">Contact</a></li><li><a class="js-platform-link" data-path="/login" data-cta-location="footer-login" href="https://app.prsonal.com/login">Log in</a></li></ul></div>
+      <div class="news">
+        <h3>Stay in the loop</h3>
+        <p style="color:#E9DFC4">Tips, launches and member-only offers. No spam.</p>
+        <form id="newsForm" novalidate>
+          <label class="sr-only" for="newsEmail">Email address</label>
+          <input id="newsEmail" type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
+          <button class="btn btn--butter" type="submit" data-cta-location="footer-newsletter">Subscribe</button>
+          <p class="msg" id="newsMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <ul class="legal">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Telehealth Consent</a></li>
+        <li><a href="#">Notice of Privacy Practices</a></li>
+      </ul>
+      <!-- REPLACE: legal-approved medical disclaimer -->
+      <p class="disclaimer">Treatments require a consultation with a licensed provider. Results may vary. Prescription products are only available if a provider determines they're appropriate. [Medical disclaimer placeholder — replace with legal-approved copy.]</p>
+      <p>© <span id="year"></span> prsonal. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+/* ============================================================================
+   CONFIG — the only place the dev team needs to edit for treatments & routing
+   ============================================================================ */
+
+// Base URL of the third-party telehealth platform (subdomain).
+const TELEHEALTH_BASE_URL = "https://app.prsonal.com";
+
+// Treatment shown in the butter-yellow spotlight section (must match an id below).
+const FEATURED_TREATMENT_ID = "hair-regrowth-kit";
+
+// URL params carried from the landing page to the telehealth platform.
+const PASSTHROUGH_PARAMS = ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","gclid","fbclid","ref"];
+
+// PLACEHOLDER catalogue — replace with approved treatments, names, slugs and prices.
+// `slug` must match the treatment's path on the telehealth platform: ${TELEHEALTH_BASE_URL}/${slug}
+const treatments = [
+  { id:"hair-regrowth-kit", name:"Hair Regrowth Kit", slug:"hair-regrowth-kit", tagline:"A provider-prescribed routine for fuller-looking hair.", priceFrom:29, badge:"Most popular", category:"Hair" },
+  { id:"thinning-support-women", name:"Women's Thinning Support", slug:"womens-thinning-support", tagline:"Targeted care for thinning, made for women's hair.", priceFrom:35, badge:"New", category:"Hair" },
+  { id:"scalp-health", name:"Scalp Health Plan", slug:"scalp-health", tagline:"Calm, balanced scalp care to build the right foundation.", priceFrom:22, badge:"", category:"Scalp" },
+  { id:"hair-skin-nails", name:"Hair, Skin & Nails Daily", slug:"hair-skin-nails", tagline:"A daily supplement routine to support your glow from within.", priceFrom:19, badge:"", category:"Wellness" },
+  { id:"brow-lash", name:"Brow & Lash Serum", slug:"brow-lash-serum", tagline:"Prescription-strength care for fuller-looking brows and lashes.", priceFrom:39, badge:"", category:"Brow & Lash" },
+  { id:"complete-bundle", name:"The Complete Ritual", slug:"complete-ritual", tagline:"Our full regimen, bundled for the best value.", priceFrom:59, badge:"Best value", category:"Bundles" }
+];
+
+// PLACEHOLDER FAQ — replace with legal/medical-approved answers.
+const faqs = [
+  { q:"How does an online consultation work?", a:"After choosing a treatment, you'll answer a short questionnaire about your health and goals. A licensed provider reviews it, may follow up with questions, and decides whether the treatment is right for you." },
+  { q:"Do I need insurance?", a:"No. prsonal. treatments are offered at transparent monthly prices without insurance. [Placeholder — confirm pricing policy.]" },
+  { q:"Who are the providers?", a:"Consultations are reviewed by licensed providers through our telehealth partner. [Placeholder — add partner/provider network details.]" },
+  { q:"How is my order shipped?", a:"Orders ship in plain, discreet packaging directly to your door. [Placeholder — add shipping times and regions.]" },
+  { q:"Can I pause or cancel?", a:"Yes. You can pause, change or cancel your plan at any time from your account. [Placeholder — confirm cancellation terms.]" },
+  { q:"Is my information private?", a:"Your health information is handled under our Privacy Policy and Notice of Privacy Practices. [Placeholder — confirm HIPAA language with legal.]" }
+];
+
+/* ============================================================================
+   ANALYTICS / WEBHOOK HOOK
+   ----------------------------------------------------------------------------
+   Single entry point for tracking. Connect GA4, Segment, Meta Pixel, or a
+   webhook endpoint here. Every CTA click and the newsletter submit call this.
+   ============================================================================ */
+function trackEvent(name, payload = {}) {
+  const event = { event:name, ...payload, page:location.pathname, ts:new Date().toISOString() };
+  // Example integrations (uncomment once configured):
+  // window.dataLayer?.push(event);                          // Google Tag Manager
+  // window.analytics?.track(name, payload);                 // Segment
+  // navigator.sendBeacon("/api/track", JSON.stringify(event)); // your own webhook relay
+  if (window.console) console.debug("[trackEvent]", event);
+}
+
+/* ============================================================================
+   TELEHEALTH INTEGRATION — where the platform plugs in
+   ----------------------------------------------------------------------------
+   Current flow: CTA → redirect to ${TELEHEALTH_BASE_URL}/${slug}?treatment=id&utm_*=...
+   The telehealth platform owns the consultation, provider review, payment
+   and fulfilment. Its webhooks (e.g. consultation.started, consultation.approved,
+   order.shipped) should be received SERVER-SIDE — never in this front-end —
+   by your backend/CRM. Do not send PHI through trackEvent or URL params.
+
+   To change how the hand-off works (e.g. POST to create a session first and
+   redirect to a returned URL), edit buildTreatmentUrl() and/or handleTreatmentClick().
+   ============================================================================ */
+function getPassthroughParams() {
+  const out = new URLSearchParams();
+  try {
+    const current = new URLSearchParams(window.location.search);
+    // Carry every utm_* plus the explicit allow-list above
+    current.forEach((v, k) => { if (k.startsWith("utm_") || PASSTHROUGH_PARAMS.includes(k)) out.set(k, v); });
+  } catch (e) { /* no-op */ }
+  return out;
+}
+
+function buildTreatmentUrl(treatment) {
+  const url = new URL(`${TELEHEALTH_BASE_URL}/${encodeURIComponent(treatment.slug)}`);
+  getPassthroughParams().forEach((v, k) => url.searchParams.set(k, v));
+  url.searchParams.set("treatment", treatment.id);
+  return url.toString();
+}
+
+function buildPlatformUrl(path) {
+  const url = new URL(TELEHEALTH_BASE_URL + path);
+  getPassthroughParams().forEach((v, k) => url.searchParams.set(k, v));
+  return url.toString();
+}
+
+function handleTreatmentClick(e) {
+  const a = e.currentTarget;
+  trackEvent("treatment_cta_click", {
+    treatment_id: a.dataset.treatmentId,
+    cta_location: a.dataset.ctaLocation,
+    destination: a.href
+  });
+  // Navigation proceeds via the normal href. If you need to await a webhook/API
+  // call before redirecting, preventDefault() here and set location.href after.
+}
+
+/* ============================================================================
+   RENDERING
+   ============================================================================ */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const phVariants = ["", "ph--blue", "ph--butter"];
+
+function cardHTML(t, i) {
+  const badge = t.badge ? `<span class="badge${t.badge === "Best value" ? " badge--blue" : ""}">${esc(t.badge)}</span>` : "";
+  return `
+  <article class="card reveal" data-category="${esc(t.category)}">
+    <div class="card-media">
+      ${badge}
+      <!-- REPLACE: treatment product image -->
+      <div class="ph ${phVariants[i % 3]}" role="img" aria-label="Placeholder: ${esc(t.name)} product photo">
+        <span class="ph-label"><svg aria-hidden="true"><use href="#i-image"/></svg>Product photo</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="card-cat">${esc(t.category)}</span>
+      <h3>${esc(t.name)}</h3>
+      <p>${esc(t.tagline)}</p>
+      <div class="card-foot">
+        <span class="price"><small>from</small> $${esc(t.priceFrom)}<small>/mo</small></span>
+        <a class="btn btn--sm js-treatment-cta" href="${esc(buildTreatmentUrl(t))}"
+           data-treatment-id="${esc(t.id)}" data-cta-location="treatment-grid"
+           aria-label="Get started with ${esc(t.name)}">Get started <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </article>`;
+}
+
+const grid = document.getElementById("treatmentGrid");
+const filtersEl = document.getElementById("filters");
+const categories = ["All", ...new Set(treatments.map(t => t.category))];
+
+function renderGrid(cat) {
+  const list = cat === "All" ? treatments : treatments.filter(t => t.category === cat);
+  grid.innerHTML = list.length ? list.map(cardHTML).join("") : `<p class="empty">No treatments in this category yet.</p>`;
+  grid.querySelectorAll(".js-treatment-cta").forEach(a => a.addEventListener("click", handleTreatmentClick));
+  observeReveals(grid);
+}
+
+filtersEl.innerHTML = categories.map((c, i) =>
+  `<button type="button" class="chip" aria-pressed="${i === 0}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+filtersEl.addEventListener("click", e => {
+  const btn = e.target.closest(".chip"); if (!btn) return;
+  filtersEl.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+  renderGrid(btn.dataset.cat);
+  trackEvent("treatment_filter", { category: btn.dataset.cat });
+});
+
+// Spotlight
+const featured = treatments.find(t => t.id === FEATURED_TREATMENT_ID) || treatments[0];
+const spotCta = document.getElementById("spotCta");
+spotCta.href = buildTreatmentUrl(featured);
+spotCta.dataset.treatmentId = featured.id;
+spotCta.setAttribute("aria-label", `Get started with ${featured.name}`);
+spotCta.addEventListener("click", handleTreatmentClick);
+document.getElementById("spotPrice").innerHTML = `<small>from</small> $${esc(featured.priceFrom)}<small>/mo</small>`;
+
+// Footer treatment links
+document.getElementById("footTreatments").innerHTML = treatments.slice(0, 5).map(t =>
+  `<li><a class="js-treatment-cta" href="${esc(buildTreatmentUrl(t))}" data-treatment-id="${esc(t.id)}" data-cta-location="footer">${esc(t.name)}</a></li>`).join("");
+document.querySelectorAll("#footTreatments .js-treatment-cta").forEach(a => a.addEventListener("click", handleTreatmentClick));
+
+// Platform links (login) — base URL + passthrough params
+document.querySelectorAll(".js-platform-link").forEach(a => {
+  a.href = buildPlatformUrl(a.dataset.path || "/");
+  a.addEventListener("click", () => trackEvent("platform_link_click", { cta_location: a.dataset.ctaLocation, destination: a.href }));
+});
+
+// Generic in-page CTAs (scroll links) — tracked too
+document.querySelectorAll("a[data-cta-location]:not(.js-treatment-cta):not(.js-platform-link)").forEach(a =>
+  a.addEventListener("click", () => trackEvent("cta_click", { cta_location: a.dataset.ctaLocation, target: a.getAttribute("href") })));
+
+/* ============================================================================
+   FAQ ACCORDION — buttons with aria-expanded / aria-controls, keyboard support
+   ============================================================================ */
+const faqList = document.getElementById("faqList");
+faqList.innerHTML = faqs.map((f, i) => `
+  <div class="faq-item">
+    <h3><button class="faq-btn" id="faq-b${i}" aria-expanded="false" aria-controls="faq-p${i}">
+      <span>${esc(f.q)}</span><span class="faq-icon" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+    </button></h3>
+    <div class="faq-panel" id="faq-p${i}" role="region" aria-labelledby="faq-b${i}" inert><div><p>${esc(f.a)}</p></div></div>
+  </div>`).join("");
+const faqBtns = [...faqList.querySelectorAll(".faq-btn")];
+faqBtns.forEach((btn, i) => {
+  btn.addEventListener("click", () => {
+    const open = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!open));
+    document.getElementById(btn.getAttribute("aria-controls")).toggleAttribute("inert", open);
+    if (!open) trackEvent("faq_open", { question: faqs[i].q });
+  });
+  btn.addEventListener("keydown", e => {
+    const k = e.key; let n = null;
+    if (k === "ArrowDown") n = faqBtns[(i + 1) % faqBtns.length];
+    if (k === "ArrowUp") n = faqBtns[(i - 1 + faqBtns.length) % faqBtns.length];
+    if (k === "Home") n = faqBtns[0];
+    if (k === "End") n = faqBtns[faqBtns.length - 1];
+    if (n) { e.preventDefault(); n.focus(); }
+  });
+});
+
+/* ============================================================================
+   HEADER — sticky shadow + mobile menu
+   ============================================================================ */
+const header = document.getElementById("header");
+const menuBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+window.addEventListener("scroll", onScroll, { passive:true }); onScroll();
+
+function setMenu(open) {
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  document.documentElement.style.setProperty("--hdr", header.getBoundingClientRect().bottom + "px");
+  mobileMenu.hidden = !open;
+  if (open) mobileMenu.querySelector("a").focus();
+}
+menuBtn.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
+mobileMenu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !mobileMenu.hidden) { setMenu(false); menuBtn.focus(); } });
+window.addEventListener("resize", () => { if (window.innerWidth >= 960 && !mobileMenu.hidden) setMenu(false); });
+
+/* ============================================================================
+   NEWSLETTER — front-end validation only; connect to your ESP/webhook
+   ============================================================================ */
+const newsForm = document.getElementById("newsForm");
+newsForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const input = document.getElementById("newsEmail");
+  const msg = document.getElementById("newsMsg");
+  if (!input.checkValidity()) { msg.textContent = "Please enter a valid email address."; input.focus(); return; }
+  // INTEGRATION: POST to your email provider (Klaviyo, Mailchimp…) or webhook here.
+  trackEvent("newsletter_submit", { cta_location: "footer-newsletter" });
+  msg.textContent = "Thanks! (Demo only — not yet connected to an email provider.)";
+  newsForm.reset();
+});
+
+/* ============================================================================
+   SCROLL REVEAL — IntersectionObserver, disabled for reduced motion
+   ============================================================================ */
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const revealObserver = ("IntersectionObserver" in window && !reduce)
+  ? new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("is-in"); revealObserver.unobserve(en.target); }
+    }), { threshold:.12, rootMargin:"0px 0px -40px 0px" })
+  : null;
+function observeReveals(root = document) {
+  root.querySelectorAll(".reveal:not(.is-in)").forEach(el => revealObserver ? revealObserver.observe(el) : el.classList.add("is-in"));
+}
+
+document.body.classList.remove("no-js");
+document.getElementById("year").textContent = new Date().getFullYear();
+renderGrid("All");
+observeReveals();
+}
+</script>
+</body>
+</html>
