@@ -26,11 +26,12 @@ const treatments = [
 
 // PLACEHOLDER FAQ — replace with legal/medical-approved answers.
 const faqs = [
+  { q:"Can I try the quiz more than once?", a:"Yes. Choose a different interest and select See my matches again to explore another part of the sample collection." },
+  { q:"How can I compare monthly prices?", a:"Choose Explore everything in the quiz, then select Lowest monthly price. The demo lists plans in ascending order so you can compare their starting prices." },
   { q:"How does an online consultation work?", a:"After choosing a treatment, you'll answer a short questionnaire about your health and goals. A licensed provider reviews it, may follow up with questions, and decides whether the treatment is right for you." },
   { q:"Do I need insurance?", a:"No. prsonal. treatments are offered at transparent monthly prices without insurance." },
   { q:"Who are the providers?", a:"Consultations are reviewed by licensed providers through our telehealth partner." },
   { q:"How is my order shipped?", a:"Orders ship in plain, discreet packaging directly to your door." },
-  { q:"Can I pause or cancel?", a:"Yes. You can pause, change or cancel your plan at any time from your account." },
   { q:"Is my information private?", a:"Your health information is handled under our Privacy Policy and Notice of Privacy Practices." }
 ];
 
@@ -221,9 +222,6 @@ faqBtns.forEach((btn, i) => {
   });
 });
 
-/* ============================================================================
-   HEADER — sticky shadow + mobile menu
-   ============================================================================ */
 /* ============================================================================
    NEWSLETTER — front-end validation only; connect to your ESP/webhook
    ============================================================================ */

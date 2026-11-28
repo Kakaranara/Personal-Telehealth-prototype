@@ -11,7 +11,7 @@ function setMenu(open) {
   document.documentElement.style.setProperty("--hdr", header.getBoundingClientRect().bottom + "px");
   mobileMenu.hidden = !open;
   if (open) mobileMenu.querySelector("summary").focus();
-  else mobileMenu.querySelector(".treatment-menu").open = false;
+  else mobileMenu.querySelectorAll("details[open]").forEach(menu => { menu.open = false; });
 }
 document.querySelectorAll(".treatment-menu").forEach(menu => {
   document.addEventListener("click", event => {

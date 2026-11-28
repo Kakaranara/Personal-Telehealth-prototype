@@ -310,7 +310,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .faq-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}
 .faq-panel>div{overflow:hidden}
 .faq-panel p{padding:0 var(--s6) var(--s3) 0;max-width:68ch}
-.faq-btn[aria-expanded="true"]+.faq-panel,.faq-item.open .faq-panel{grid-template-rows:1fr}
+.faq-panel:not([inert]){grid-template-rows:1fr}
 .faq-aside{background:var(--steel-tint);border-radius:var(--r-lg);padding:var(--s4);align-self:start}
 .faq-aside h3{font-size:var(--t-h3);color:var(--steel-dark);margin-bottom:var(--s1)}
 .faq-aside p{margin-bottom:var(--s3)}
