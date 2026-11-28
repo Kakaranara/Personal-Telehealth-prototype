@@ -381,3 +381,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .blog-cover { position: relative; aspect-ratio: 2 / 1; overflow: hidden; border-radius: var(--r-md); }
 .blog-cover img { object-fit: cover; }
 .blog-article section p { margin-top: var(--s2); }
+.quiz-layout { display: grid; align-items: center; gap: var(--s4); }
+.quiz-layout .section-head { margin: 0; }
+.quiz-form { display: grid; gap: var(--s1); background: var(--white); padding: clamp(24px, 4vw, 48px); border-radius: var(--r-lg); }
+.quiz-form label { font-weight: 600; }
+.quiz-form select { font: inherit; color: inherit; padding: 12px; margin-bottom: var(--s2); border: 1px solid var(--steel); border-radius: var(--r-sm); background: var(--white); }
+.quiz-form button { justify-self: start; }
+.quiz-result { margin-bottom: var(--s3); font-weight: 600; }
+@media (min-width: 800px) { .quiz-layout { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) and (max-width: 1199px) { .nav ul { gap: var(--s2); } }

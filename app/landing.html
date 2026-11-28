@@ -62,6 +62,7 @@
         <li><a href="#why">About</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="/blog">Blog</a></li>
+        <li><a href="#quiz">Take the Quiz</a></li>
       </ul>
     </nav>
     <div class="header-actions">
@@ -85,6 +86,7 @@
   <a href="#why">About</a>
   <a href="#faq">FAQ</a>
   <a href="/blog">Blog</a>
+  <a href="#quiz">Take the Quiz</a>
   <a class="js-platform-link" data-path="/login" data-cta-location="mobile-login" href="https://app.prsonal.com/login">Log in</a>
   <a class="btn btn--block" href="#treatments" data-cta-location="mobile-menu">Get started</a>
 </nav>
@@ -121,6 +123,28 @@
 </section>
 
 <!-- ======================= 4. TREATMENTS ======================= -->
+<section class="band band--butter" id="quiz" aria-labelledby="quiz-title">
+  <div class="wrap quiz-layout">
+    <header class="section-head">
+      <p class="eyebrow">Treatment quiz · Demo</p>
+      <h2 id="quiz-title">Find your routine</h2>
+      <p>Choose what you’d like to explore and we’ll show you options from our sample collection.</p>
+    </header>
+    <form id="treatmentQuiz" class="quiz-form">
+      <label for="quizInterest">What would you like to focus on?</label>
+      <select id="quizInterest" name="interest" required>
+        <option value="">Choose an interest</option>
+      </select>
+      <label for="quizOrder">What would you like to see first?</label>
+      <select id="quizOrder" name="order" required>
+        <option value="">Choose a preference</option>
+        <option value="collection">Collection highlights</option>
+        <option value="price">Lowest monthly price</option>
+      </select>
+      <button type="submit" class="btn">See my matches</button>
+    </form>
+  </div>
+</section>
 <section class="band band--white" id="treatments" aria-labelledby="tr-h">
   <div class="wrap">
     <div class="section-head reveal">
@@ -129,6 +153,7 @@
       <p>Pick a goal, answer a few questions, and a licensed provider will decide if it's right for you.</p>
     </div>
     <div class="filters" role="group" aria-label="Filter treatments by category" id="filters"></div>
+    <p id="quizResult" class="quiz-result" tabindex="-1" hidden></p>
     <div class="grid" id="treatmentGrid" aria-live="polite"></div>
     <p class="ph-note">Sample catalogue and monthly pricing.</p>
   </div>

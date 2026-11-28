@@ -128,17 +128,41 @@ const grid = document.getElementById("treatmentGrid");
 const filtersEl = document.getElementById("filters");
 const categories = ["All", ...new Set(treatments.map(t => t.category))];
 
-function renderGrid(cat) {
-  const list = cat === "All" ? treatments : treatments.filter(t => t.category === cat);
+function renderGrid(cat, order) {
+  const list = treatments.filter(t => cat === "All" || t.category === cat);
+  if (order === "price") list.sort((a, b) => a.priceFrom - b.priceFrom);
   grid.innerHTML = list.length ? list.map(cardHTML).join("") : `<p class="empty">No treatments in this category yet.</p>`;
   grid.querySelectorAll(".js-treatment-cta").forEach(a => a.addEventListener("click", handleTreatmentClick));
   observeReveals(grid);
+  return list.length;
 }
+
+const quiz = document.getElementById("treatmentQuiz");
+const quizResult = document.getElementById("quizResult");
+categories.forEach(category => {
+  quiz.elements.interest.add(new Option(category === "All" ? "Explore everything" : category, category));
+});
+quiz.addEventListener("submit", event => {
+  event.preventDefault();
+  const category = quiz.elements.interest.value;
+  const order = quiz.elements.order.value;
+  const count = renderGrid(category, order);
+  filtersEl.querySelectorAll(".chip").forEach(chip => {
+    chip.setAttribute("aria-pressed", String(chip.dataset.cat === category));
+  });
+  const topic = category === "All" ? "the full collection" : category;
+  quizResult.textContent = `Your matches for ${topic}: ${count} ${count === 1 ? "option" : "options"}${order === "price" ? ", lowest monthly price first" : ""}.`;
+  quizResult.hidden = false;
+  location.hash = "treatments";
+  quizResult.focus({ preventScroll: true });
+  document.getElementById("treatments").scrollIntoView();
+});
 
 filtersEl.innerHTML = categories.map((c, i) =>
   `<button type="button" class="chip" aria-pressed="${i === 0}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
 filtersEl.addEventListener("click", e => {
   const btn = e.target.closest(".chip"); if (!btn) return;
+  quizResult.hidden = true;
   filtersEl.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
   renderGrid(btn.dataset.cat);
   trackEvent("treatment_filter", { category: btn.dataset.cat });
