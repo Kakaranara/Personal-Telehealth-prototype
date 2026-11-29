@@ -25,7 +25,7 @@ const faqs = [
    ANALYTICS / WEBHOOK HOOK
    ----------------------------------------------------------------------------
    Single entry point for tracking. Connect GA4, Segment, Meta Pixel, or a
-   webhook endpoint here. Every CTA click and the newsletter submit call this.
+   webhook endpoint here.
    ============================================================================ */
 function trackEvent(name, payload = {}) {
   const event = { event:name, ...payload, page:location.pathname, ts:new Date().toISOString() };
@@ -168,21 +168,6 @@ faqBtns.forEach((btn, i) => {
     if (k === "End") n = faqBtns[faqBtns.length - 1];
     if (n) { e.preventDefault(); n.focus(); }
   });
-});
-
-/* ============================================================================
-   NEWSLETTER — front-end validation only; connect to your ESP/webhook
-   ============================================================================ */
-const newsForm = document.getElementById("newsForm");
-newsForm.addEventListener("submit", e => {
-  e.preventDefault();
-  const input = document.getElementById("newsEmail");
-  const msg = document.getElementById("newsMsg");
-  if (!input.checkValidity()) { msg.textContent = "Please enter a valid email address."; input.focus(); return; }
-  // INTEGRATION: POST to your email provider (Klaviyo, Mailchimp…) or webhook here.
-  trackEvent("newsletter_submit", { cta_location: "footer-newsletter" });
-  msg.textContent = "Thanks! (Demo only — not yet connected to an email provider.)";
-  newsForm.reset();
 });
 
 /* ============================================================================
