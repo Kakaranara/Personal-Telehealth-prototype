@@ -401,3 +401,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cart-count, .cart-flight { display: grid; place-items: center; border-radius: var(--r-pill); background: var(--butter); color: var(--deep); font: 700 .75rem/1 var(--f-body); }
 .cart-count { position: absolute; top: 0; right: -2px; min-width: 18px; height: 18px; padding: 0 4px; }
 .cart-flight { position: fixed; z-index: 1000; width: 30px; height: 30px; pointer-events: none; }
+
+.cart-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+.cart-actions a, .cart-controls button, .filters button { min-height: 44px; }
+.cart-actions a { display: inline-flex; align-items: center; }
+.quiz-form, .quiz-form select, .plan-copy { min-width: 0; }
+@media (max-width: 480px) {
+  .quiz-layout, .blog-article { grid-template-columns: minmax(0, 1fr); }
+  .quiz-form select { width: 100%; }
+  .cart-actions { align-items: stretch; flex-direction: column; }
+  .cart-actions a { justify-content: center; }
+}

@@ -4,17 +4,10 @@
    CONFIG — the only place the dev team needs to edit for treatments & routing
    ============================================================================ */
 
-// Base URL of the third-party telehealth platform (subdomain).
-const TELEHEALTH_BASE_URL = "https://app.prsonal.com";
-
 // Treatment shown in the butter-yellow spotlight section (must match an id below).
 const FEATURED_TREATMENT_ID = "hair-regrowth-kit";
 
-// URL params carried from the landing page to the telehealth platform.
-const PASSTHROUGH_PARAMS = ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","gclid","fbclid","ref"];
-
 // PLACEHOLDER catalogue — replace with approved treatments, names, slugs and prices.
-// `slug` must match the treatment's path on the telehealth platform: ${TELEHEALTH_BASE_URL}/${slug}
 const treatments = JSON.parse(document.getElementById("landing").dataset.catalog);
 
 // PLACEHOLDER FAQ — replace with legal/medical-approved answers.
@@ -43,36 +36,8 @@ function trackEvent(name, payload = {}) {
   if (window.console) console.debug("[trackEvent]", event);
 }
 
-/* ============================================================================
-   TELEHEALTH INTEGRATION — where the platform plugs in
-   ----------------------------------------------------------------------------
-   Current flow: CTA → redirect to ${TELEHEALTH_BASE_URL}/${slug}?treatment=id&utm_*=...
-   The telehealth platform owns the consultation, provider review, payment
-   and fulfilment. Its webhooks (e.g. consultation.started, consultation.approved,
-   order.shipped) should be received SERVER-SIDE — never in this front-end —
-   by your backend/CRM. Do not send PHI through trackEvent or URL params.
-
-   To change how the hand-off works (e.g. POST to create a session first and
-   redirect to a returned URL), edit buildTreatmentUrl() and/or handleTreatmentClick().
-   ============================================================================ */
-function getPassthroughParams() {
-  const out = new URLSearchParams();
-  try {
-    const current = new URLSearchParams(window.location.search);
-    // Carry every utm_* plus the explicit allow-list above
-    current.forEach((v, k) => { if (k.startsWith("utm_") || PASSTHROUGH_PARAMS.includes(k)) out.set(k, v); });
-  } catch (e) { /* no-op */ }
-  return out;
-}
-
 function buildTreatmentUrl(treatment) {
   return `/treatments/${encodeURIComponent(treatment.slug)}`;
-}
-
-function buildPlatformUrl(path) {
-  const url = new URL(TELEHEALTH_BASE_URL + path);
-  getPassthroughParams().forEach((v, k) => url.searchParams.set(k, v));
-  return url.toString();
 }
 
 function handleTreatmentClick(e) {
@@ -90,9 +55,8 @@ function handleTreatmentClick(e) {
    RENDERING
    ============================================================================ */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-const phVariants = ["", "ph--blue", "ph--butter"];
 
-function cardHTML(t, i) {
+function cardHTML(t) {
   const badge = t.badge ? `<span class="badge${t.badge === "Best value" ? " badge--blue" : ""}">${esc(t.badge)}</span>` : "";
   return `
   <article class="card reveal" data-category="${esc(t.category)}">
@@ -173,14 +137,8 @@ document.getElementById("footTreatments").innerHTML = treatments.slice(0, 5).map
   `<li><a class="js-treatment-cta" href="${esc(buildTreatmentUrl(t))}" data-treatment-id="${esc(t.id)}" data-cta-location="footer">${esc(t.name)}</a></li>`).join("");
 document.querySelectorAll("#footTreatments .js-treatment-cta").forEach(a => a.addEventListener("click", handleTreatmentClick));
 
-// Platform links (login) — base URL + passthrough params
-document.querySelectorAll(".js-platform-link").forEach(a => {
-  a.href = buildPlatformUrl(a.dataset.path || "/");
-  a.addEventListener("click", () => trackEvent("platform_link_click", { cta_location: a.dataset.ctaLocation, destination: a.href }));
-});
-
 // Generic in-page CTAs (scroll links) — tracked too
-document.querySelectorAll("a[data-cta-location]:not(.js-treatment-cta):not(.js-platform-link)").forEach(a =>
+document.querySelectorAll("a[data-cta-location]:not(.js-treatment-cta)").forEach(a =>
   a.addEventListener("click", () => trackEvent("cta_click", { cta_location: a.dataset.ctaLocation, target: a.getAttribute("href") })));
 
 /* ============================================================================

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import catalog from "../catalog.json";
 
 const key = "prsonal.demo-cart.v1";
@@ -71,7 +71,13 @@ function animateAddition(button: HTMLButtonElement) {
   flight.onfinish = flight.oncancel = () => token.remove();
 }
 
+// Static treatment pages render before the cart click handler is available.
+const subscribeHydration = () => () => {};
+const clientReady = () => true;
+const serverReady = () => false;
+
 export function AddToCart({ id }: { id: string }) {
+  const ready = useSyncExternalStore(subscribeHydration, clientReady, serverReady);
   const [message, setMessage] = useState("");
   function add(event: React.MouseEvent<HTMLButtonElement>) {
     try {
@@ -84,10 +90,10 @@ export function AddToCart({ id }: { id: string }) {
     } catch { setMessage("Enable browser storage to add items to your cart."); return; }
     animateAddition(event.currentTarget);
   }
-  return <div><button className="btn" onClick={add}>Add to cart</button><p role="status">{message}</p></div>;
+  return <div><button className="btn" disabled={!ready} onClick={add}>Add to cart</button><p role="status">{message}</p></div>;
 }
 
-export function CartContents() {
+export function CartContents({ preview = false }: { preview?: boolean }) {
   const [cart, setCart] = useState<Cart | null>(null);
   const [error, setError] = useState("");
   useEffect(() => {
@@ -114,15 +120,21 @@ export function CartContents() {
       {items.map(item => <section className="cart-row" key={item.id}>
         <h2><a href={`/treatments/${item.slug}`}>{item.name}</a></h2>
         <p>${item.priceFrom} / month each</p>
-        <div className="cart-controls">
+        {preview ? <p>Qty {cart[item.id]}</p> : <div className="cart-controls">
           <button disabled={cart[item.id] <= 1} aria-label={`Decrease ${item.name} quantity`} onClick={() => change(item.id, -1)}>−</button>
           <span>Qty {cart[item.id]}</span>
           <button disabled={cart[item.id] >= 99} aria-label={`Increase ${item.name} quantity`} onClick={() => change(item.id, 1)}>+</button>
           <button onClick={() => change(item.id, 0, true)}>Remove</button>
-        </div>
+        </div>}
       </section>)}
       <strong aria-live="polite">Monthly total · ${items.reduce((sum, t) => sum + t.priceFrom * cart[t.id], 0)}</strong>
     </> : <p>Your cart is empty.</p>)}
-    <a href="/#treatments">Browse treatments</a>
+    <div className="cart-actions">
+      {!preview && items.length > 0 && <a className="btn" href="/cart/consultation">Continue to consultation</a>}
+      {/* The static landing markup needs a document load to initialize its scripts. */}
+      {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+      {(!preview || cart && !items.length) && <a className={cart && !items.length ? "btn" : undefined} href="/#treatments">Browse treatments</a>}
+      {preview && <a href="/cart">Back to cart</a>}
+    </div>
   </>;
 }

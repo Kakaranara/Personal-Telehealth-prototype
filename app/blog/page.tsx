@@ -8,6 +8,8 @@ export default function Blog() {
   return (
     <main className="band wrap">
       <header className="section-head">
+        {/* The static landing markup needs a document load to initialize its scripts. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a href="/">← Back to prsonal.</a>
         <h1>Blog</h1>
       </header>
